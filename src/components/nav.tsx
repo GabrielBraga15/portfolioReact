@@ -28,12 +28,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <a href="#" className="font-mono text-sm text-white">
+        <a href="#" className="font-mono text-sm text-ink">
           <span className="text-accent">&lt;</span> gabriel.braga{" "}
           <span className="text-accent">/&gt;</span>
         </a>
         <div className="flex items-center gap-6">
-          <div className="hidden gap-8 font-mono text-xs text-slate-400 md:flex">
+          <div className="hidden gap-8 font-mono text-xs text-ink/70 md:flex">
             {links.map((l) => (
               <a
                 key={l.id}
@@ -52,8 +52,8 @@ export default function Navbar() {
                 aria-pressed={lang === l}
                 className={`px-2.5 py-1.5 uppercase transition-colors ${
                   lang === l
-                    ? "bg-accent text-bg"
-                    : "text-slate-400 hover:text-accent"
+                    ? "bg-accent text-ink"
+                    : "text-ink/70 hover:text-accent"
                 }`}
               >
                 {l}
@@ -63,7 +63,7 @@ export default function Navbar() {
           <a
             href={CV[lang]}
             download={CV_NAME[lang]}
-            className="hidden rounded-md border border-accent px-4 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg sm:block"
+            className="hidden rounded-md border border-accent px-4 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-ink sm:block"
           >
             {t.nav.cv}
           </a>
@@ -71,7 +71,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label="Menu"
             aria-expanded={open}
-            className="text-white md:hidden"
+            className="text-ink md:hidden"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -91,7 +91,7 @@ export default function Navbar() {
               key={l.id}
               href={`#${l.id}`}
               onClick={() => setOpen(false)}
-              className="py-2 text-slate-300 transition-colors hover:text-accent"
+              className="py-2 text-ink transition-colors hover:text-accent"
             >
               {l.label}
             </a>
