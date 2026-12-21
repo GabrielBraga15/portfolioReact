@@ -124,7 +124,7 @@ const getAge = (birth: string) => {
 const SectionTitle = ({ tag, children }: { tag: string; children: string }) => (
   <Reveal>
     <p className="font-mono text-xs text-accent">{tag}</p>
-    <h2 className="mt-3 max-w-md font-display text-4xl font-bold text-white">
+    <h2 className="mt-3 max-w-md font-display text-4xl font-bold text-ink">
       {children}
     </h2>
   </Reveal>
@@ -150,7 +150,7 @@ export default function Home() {
   const { t } = useLang();
 
   return (
-    <div className="min-h-screen bg-bg text-slate-300">
+    <div className="min-h-screen bg-bg text-ink">
       <Navbar />
 
       {/* Hero */}
@@ -158,33 +158,33 @@ export default function Home() {
         <BgVideo src="/13506092_1920_1080_30fps.mp4" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 font-mono text-[11px] text-slate-400">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 font-mono text-[11px] text-ink/70">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               {t.hero.available}
             </span>
             <p className="mt-8 font-mono text-sm text-accent">{t.hero.hello}</p>
             <h1
               aria-label="Gabriel Braga"
-              className="mt-2 min-h-[1.1em] whitespace-nowrap font-display text-[10vw] font-bold text-white sm:text-6xl"
+              className="mt-2 min-h-[1.1em] whitespace-nowrap font-display text-[10vw] font-bold text-ink sm:text-6xl"
             >
               <HeroName />
             </h1>
-            <p className="mt-4 font-display text-3xl text-slate-400">
+            <p className="mt-4 font-display text-3xl text-ink/70">
               {t.hero.role}
             </p>
-            <p className="mt-6 max-w-md text-slate-400">
+            <p className="mt-6 max-w-md text-ink/70">
               {t.hero.intro}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#projetos"
-                className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
               >
                 {t.hero.viewProjects} <ArrowRight size={16} />
               </a>
               <a
                 href="#contato"
-                className="rounded-md border border-line px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-accent"
+                className="rounded-md border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent"
               >
                 {t.hero.talk}
               </a>
@@ -201,7 +201,7 @@ export default function Home() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-md border border-line bg-card text-slate-400 transition-colors hover:border-accent hover:text-accent"
+                  className="flex h-9 w-9 items-center justify-center rounded-md border border-line bg-card text-ink/70 transition-colors hover:border-accent hover:text-accent"
                 >
                   <FontAwesomeIcon icon={s.icon} className="h-4 w-4" />
                 </a>
@@ -212,20 +212,20 @@ export default function Home() {
           {/* Code card */}
           <div className="overflow-hidden rounded-xl border border-line bg-card shadow-2xl">
             <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-              <span className="ml-3 font-mono text-xs text-slate-500">developer.ts</span>
+              <span className="h-2.5 w-2.5 rounded-full bg-ink/30" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ink/30" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ink/30" />
+              <span className="ml-3 font-mono text-xs text-ink/60">developer.ts</span>
             </div>
             <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7">
               {codeLines.map(([n, raw]) => {
                 const line = raw === "__comment__" ? t.hero.comment : raw;
                 return (
                 <div key={n} className="flex gap-4">
-                  <span className="select-none text-slate-600">{n}</span>
+                  <span className="select-none text-ink/40">{n}</span>
                   <span
                     className={
-                      line.startsWith("//") ? "text-slate-500" : "text-emerald-200"
+                      line.startsWith("//") ? "text-ink/60" : "text-ink"
                     }
                   >
                     {line}
@@ -243,8 +243,8 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-2">
           <div>
             <SectionTitle tag={t.about.tag}>{t.about.title}</SectionTitle>
-            <p className="mt-6 text-slate-400">{t.about.p1}</p>
-            <p className="mt-4 text-slate-400">{t.about.p2}</p>
+            <p className="mt-6 text-ink/70">{t.about.p1}</p>
+            <p className="mt-4 text-ink/70">{t.about.p2}</p>
             <Reveal delay={150}>
               <div className="mt-8 grid grid-cols-2 gap-3">
                 {[
@@ -254,8 +254,8 @@ export default function Home() {
                   [t.about.phone, "+55 34 98894-1337"],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-lg border border-line bg-card px-4 py-3">
-                    <p className="font-mono text-[10px] text-slate-500">{k}</p>
-                    <p className="mt-1 text-sm font-semibold text-white">{v}</p>
+                    <p className="font-mono text-[10px] text-ink/60">{k}</p>
+                    <p className="mt-1 text-sm font-semibold text-ink">{v}</p>
                   </div>
                 ))}
               </div>
@@ -276,14 +276,14 @@ export default function Home() {
               <Reveal key={g.title} delay={gi * 150} className="h-full">
               <div className="h-full rounded-xl border border-line bg-card p-5">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="font-display text-lg font-semibold text-white">{g.title === "Back-end & Dados" ? t.stack.backend : g.title}</h3>
-                  <span className="font-mono text-xs text-slate-500">{g.path}</span>
+                  <h3 className="font-display text-lg font-semibold text-ink">{g.title === "Back-end & Dados" ? t.stack.backend : g.title}</h3>
+                  <span className="font-mono text-xs text-ink/60">{g.path}</span>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {g.items.map((i) => (
                     <span
                       key={i}
-                      className="flex items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1 font-mono text-xs text-slate-300"
+                      className="flex items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1 font-mono text-xs text-ink"
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                       {i}
@@ -335,19 +335,19 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-xl font-semibold text-white">{p.title}</h3>
-                  <p className="mt-2 flex-1 text-sm text-slate-400">{t.projects[p.title]}</p>
+                  <h3 className="font-display text-xl font-semibold text-ink">{p.title}</h3>
+                  <p className="mt-2 flex-1 text-sm text-ink/70">{t.projects[p.title]}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {p.stack.map((s) => (
                       <span
                         key={s}
-                        className="rounded border border-line bg-bg px-2 py-0.5 font-mono text-[11px] text-slate-400"
+                        className="rounded border border-line bg-bg px-2 py-0.5 font-mono text-[11px] text-ink/70"
                       >
                         {s}
                       </span>
                     ))}
                   </div>
-                  <div className="mt-5 flex gap-5 text-sm text-white">
+                  <div className="mt-5 flex gap-5 text-sm text-ink">
                     {p.code && (
                       <a href={p.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent">
                         <Code2 size={14} /> {t.projectsSection.code}
@@ -359,7 +359,7 @@ export default function Home() {
                       </a>
                     )}
                     {!p.code && !p.demo && (
-                      <span className="inline-flex items-center gap-1.5 text-slate-500">
+                      <span className="inline-flex items-center gap-1.5 text-ink/60">
                         <Lock size={14} /> {t.projectsSection.private}
                       </span>
                     )}
@@ -381,7 +381,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-6 py-8 font-mono text-xs text-slate-500">
+      <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-6 py-8 font-mono text-xs text-ink/60">
         <span>© {new Date().getFullYear()} Gabriel Braga</span>
         <span>
           {t.footer.made} <span className="text-accent">React</span> {t.footer.coffee} · Uberlândia-MG
